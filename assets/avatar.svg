@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">博主头像</title>
+  <desc id="desc">简洁的个人头像插画。</desc>
+  <rect width="160" height="160" rx="80" fill="#d9eee8"/>
+  <circle cx="80" cy="63" r="32" fill="#277c6a"/>
+  <path d="M30 139c7-31 26-48 50-48s43 17 50 48" fill="#ef9f5f"/>
+  <path d="M55 64c10-26 43-29 57-6-18-2-34-8-48-18-7 7-10 15-9 24z" fill="#1f2933"/>
+  <circle cx="68" cy="68" r="5" fill="#fff"/>
+  <circle cx="93" cy="68" r="5" fill="#fff"/>
+  <path d="M69 82c8 8 17 8 25 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</svg>

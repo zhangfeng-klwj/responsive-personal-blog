@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>码上日记 | 个人技术博客</title>
+    <meta
+      name="description"
+      content="个人技术博客，记录 Web 程序设计学习过程，包含深色模式、分类筛选、搜索和评论验证。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="top-nav" aria-label="主导航">
+        <a class="brand" href="#top" aria-label="码上日记首页">
+          <span class="brand-mark">M</span>
+          <span>码上日记</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navPanel">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-panel" id="navPanel">
+          <div class="nav-links">
+            <a href="#articles">文章</a>
+            <a href="#categories">分类</a>
+            <a href="#profile">作者</a>
+            <a href="#comments">留言</a>
+          </div>
+
+          <form class="search-box" role="search" id="searchForm">
+            <label class="sr-only" for="searchInput">搜索文章</label>
+            <input id="searchInput" type="search" placeholder="搜索文章、读书、校园、旅行" />
+            <button type="submit">搜索</button>
+          </form>
+
+          <button class="theme-toggle" type="button" id="themeToggle" aria-label="切换深色模式">
+            <span class="theme-icon" aria-hidden="true">夜</span>
+            <span class="theme-text">深色</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page" id="top">
+      <section class="hero-strip" aria-labelledby="heroTitle">
+        <div>
+          <p class="eyebrow">Web Study Notes</p>
+          <h1 id="heroTitle">把代码、书页、校园和路上的风景都认真记下来。</h1>
+          <p>
+            这里是我的个人博客，记录学习中遇到的问题、读过的书、校园里的日常片段，
+            也写一些周末出门和生活观察。文章按时间倒序排列，方便以后回看。
+          </p>
+        </div>
+        <div class="hero-card" aria-label="博客概览">
+          <strong>本周更新</strong>
+          <span>图书馆自习记录</span>
+          <span>长春南湖散步</span>
+          <span>JavaScript 小问题</span>
+        </div>
+      </section>
+
+      <section class="category-bar" id="categories" aria-label="文章分类筛选">
+        <button class="filter-btn active" type="button" data-filter="all">全部</button>
+        <button class="filter-btn" type="button" data-filter="frontend">技术记录</button>
+        <button class="filter-btn" type="button" data-filter="practice">读书观影</button>
+        <button class="filter-btn" type="button" data-filter="review">校园日常</button>
+        <button class="filter-btn" type="button" data-filter="notes">生活随笔</button>
+      </section>
+
+      <div class="content-layout">
+        <section class="feed" id="articles" aria-labelledby="articleTitle">
+          <div class="feed-heading">
+            <div>
+              <p class="eyebrow">Article Feed</p>
+              <h2 id="articleTitle">最新文章</h2>
+            </div>
+            <p id="resultSummary">共 7 篇文章</p>
+          </div>
+
+          <article class="post-item pinned" data-category="frontend" data-post-id="post-1">
+            <div class="post-body">
+              <div class="post-meta">
+                <span>技术记录</span>
+                <time datetime="2026-06-10">2026-06-10</time>
+                <span>阅读 1.2k</span>
+              </div>
+              <h3>给个人博客整理一套更清楚的页面结构</h3>
+              <p>
+                最近把博客首页重新梳理了一遍：导航、文章列表、作者资料和评论区各自承担不同作用。
+                页面结构清楚以后，后面再加内容和样式就不会乱。
+              </p>
+              <div class="post-actions">
+                <a href="#comments">评论交流</a>
+                <span>#个人博客 #页面结构</span>
+              </div>
+            </div>
+            <aside class="post-thumb" aria-label="文章摘要">
+              <strong>01</strong>
+              <span>博客</span>
+            </aside>
+          </article>
+
+          <article class="post-item" data-category="frontend" data-post-id="post-2">
+            <div class="post-body">
+              <div class="post-meta">
+                <span>校园日常</span>
+                <time datetime="2026-06-06">2026-06-06</time>
+                <span>阅读 986</span>
+              </div>
+              <h3>图书馆靠窗的位置，适合把一周的事写下来</h3>
+              <p>
+                周三下午没有课，我带着电脑去了图书馆三楼。窗外的树影落在桌面上，
+                很适合整理最近的课堂笔记，也适合给自己一点安静时间。
+              </p>
+              <div class="post-actions">
+                <a href="#comments">评论交流</a>
+                <span>#图书馆 #校园生活</span>
+              </div>
+            </div>
+            <aside class="post-thumb" aria-label="文章摘要">
+              <strong>02</strong>
+              <span>校园</span>
+            </aside>
+          </article>
+
+          <article class="post-item" data-category="practice" data-post-id="post-3">
+            <div class="post-body">
+              <div class="post-meta">
+                <span>读书观影</span>
+                <time datetime="2026-06-01">2026-06-01</time>
+                <span>阅读 742</span>
+              </div>
+              <h3>读《被讨厌的勇气》：把注意力放回自己能改变的事</h3>
+              <p>
+                这本书最打动我的地方，是它不断提醒人区分“自己的课题”和“别人的课题”。
+                对学生来说，这句话很适合用来面对考试、比较和焦虑。
+              </p>
+              <div class="post-actions">
+                <a href="#comments">评论交流</a>
+                <span>#读书 #心理成长</span>
+              </div>
+            </div>
+            <aside class="post-thumb" aria-label="文章摘要">
+              <strong>03</strong>
+              <span>阅读</span>
+            </aside>
+          </article>
+
+          <article class="post-item" data-category="practice" data-post-id="post-4">
+            <div class="post-body">
+              <div class="post-meta">
+                <span>项目实践</span>
+                <time datetime="2026-05-28">2026-05-28</time>
+                <span>阅读 621</span>
+              </div>
+              <h3>JavaScript 里一个小坑：按钮点击后状态没有同步</h3>
+              <p>
+                写分类筛选时，我一开始只隐藏了文章，却忘记更新按钮的选中状态。
+                后来把“数据变化”和“界面变化”放在同一个函数里处理，逻辑清楚了很多。
+              </p>
+              <div class="post-actions">
+                <a href="#comments">评论交流</a>
+                <span>#JavaScript #DOM</span>
+              </div>
+            </div>
+            <aside class="post-thumb" aria-label="文章摘要">
+              <strong>04</strong>
+              <span>调试</span>
+            </aside>
+          </article>
+
+          <article class="post-item" data-category="review" data-post-id="post-5">
+            <div class="post-body">
+              <div class="post-meta">
+                <span>生活随笔</span>
+                <time datetime="2026-05-20">2026-05-20</time>
+                <span>阅读 510</span>
+              </div>
+              <h3>南湖边的傍晚：适合慢慢走，也适合慢慢想</h3>
+              <p>
+                晚饭后去南湖走了一圈，风很凉，湖边有人跑步，也有人坐着聊天。
+                走路的时候脑子会自动整理很多事，比一直坐在屏幕前更容易想清楚。
+              </p>
+              <div class="post-actions">
+                <a href="#comments">评论交流</a>
+                <span>#长春 #散步</span>
+              </div>
+            </div>
+            <aside class="post-thumb" aria-label="文章摘要">
+              <strong>05</strong>
+              <span>傍晚</span>
+            </aside>
+          </article>
+
+          <article class="post-item" data-category="notes" data-post-id="post-6">
+            <div class="post-body">
+              <div class="post-meta">
+                <span>生活随笔</span>
+                <time datetime="2026-05-12">2026-05-12</time>
+                <span>阅读 388</span>
+              </div>
+              <h3>整理书桌之后，学习真的会更容易开始</h3>
+              <p>
+                把不用的草稿纸、数据线和杯子清走后，桌面只留下电脑、笔记本和台灯。
+                环境变简单了，开始学习这件事也少了一点阻力。
+              </p>
+              <div class="post-actions">
+                <a href="#comments">评论交流</a>
+                <span>#整理 #习惯</span>
+              </div>
+            </div>
+            <aside class="post-thumb" aria-label="文章摘要">
+              <strong>06</strong>
+              <span>日常</span>
+            </aside>
+          </article>
+
+          <article class="post-item" data-category="review" data-post-id="post-7">
+            <div class="post-body">
+              <div class="post-meta">
+                <span>读书观影</span>
+                <time datetime="2026-04-30">2026-04-30</time>
+                <span>阅读 304</span>
+              </div>
+              <h3>看完《心灵奇旅》之后，我更想认真过普通的一天</h3>
+              <p>
+                电影里关于“火花”的表达很温柔：生活不一定总要有宏大的目标，
+                吃一块披萨、听一段音乐、完成一件小事，也可以让人重新有力气。
+              </p>
+              <div class="post-actions">
+                <a href="#comments">评论交流</a>
+                <span>#电影 #生活感受</span>
+              </div>
+            </div>
+            <aside class="post-thumb" aria-label="文章摘要">
+              <strong>07</strong>
+              <span>电影</span>
+            </aside>
+          </article>
+
+          <p class="empty-state" id="emptyState" hidden>没有找到匹配的文章，换个分类或关键词试试。</p>
+        </section>
+
+        <aside class="sidebar" aria-label="侧边栏">
+          <section class="profile-card" id="profile" aria-labelledby="profileTitle">
+            <img class="avatar" src="assets/avatar.svg" alt="作者头像插画" />
+            <div>
+              <h2 id="profileTitle">作者：林澈</h2>
+              <p>喜欢写博客的学生，记录代码、读书、校园生活和一些路上的观察。</p>
+            </div>
+            <dl class="profile-stats">
+              <div><dt>原创</dt><dd>7</dd></div>
+              <div><dt>访问</dt><dd>4.8k</dd></div>
+              <div><dt>栏目</dt><dd>4</dd></div>
+            </dl>
+          </section>
+
+          <section class="side-card" aria-labelledby="hotTitle">
+            <h2 id="hotTitle">热门文章</h2>
+            <ol class="hot-list">
+              <li><a href="#articles">图书馆靠窗的位置，适合把一周的事写下来</a></li>
+              <li><a href="#articles">读《被讨厌的勇气》：把注意力放回自己能改变的事</a></li>
+              <li><a href="#articles">南湖边的傍晚：适合慢慢走，也适合慢慢想</a></li>
+            </ol>
+          </section>
+
+          <section class="side-card" aria-labelledby="tagTitle">
+            <h2 id="tagTitle">标签云</h2>
+            <div class="tag-cloud">
+              <span>读书</span>
+              <span>校园</span>
+              <span>JavaScript</span>
+              <span>散步</span>
+              <span>电影</span>
+              <span>生活记录</span>
+            </div>
+          </section>
+
+          <section class="side-card" aria-labelledby="archiveTitle">
+            <h2 id="archiveTitle">归档</h2>
+            <ul class="archive-list">
+              <li><span>2026 年 6 月</span><strong>4 篇</strong></li>
+              <li><span>2026 年 5 月</span><strong>2 篇</strong></li>
+              <li><span>2026 年 4 月</span><strong>1 篇</strong></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <section class="comment-section" id="comments" aria-labelledby="commentsTitle">
+        <div class="comment-intro">
+          <div>
+            <p class="eyebrow">Message Board</p>
+            <h2 id="commentsTitle">读者评论</h2>
+          </div>
+          <p>评论区会验证输入内容，空白评论不能提交。</p>
+        </div>
+
+        <form class="comment-form" id="commentForm" novalidate>
+          <label for="commentName">昵称</label>
+          <input id="commentName" name="name" type="text" placeholder="例如：小林" />
+
+          <label for="commentText">评论内容</label>
+          <textarea
+            id="commentText"
+            name="comment"
+            rows="5"
+            placeholder="写下你对文章内容的想法..."
+            aria-describedby="commentMessage"
+          ></textarea>
+
+          <p class="form-message" id="commentMessage" role="status" aria-live="polite"></p>
+          <button class="submit-btn" type="submit">发布评论</button>
+        </form>
+
+        <div class="comment-list" id="commentList" aria-label="评论列表">
+          <article class="comment-item">
+            <strong>林同学</strong>
+            <p>图书馆那篇写得很有画面感，看完也想找个安静的位置整理一下最近的笔记。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 码上日记. HTML5 + CSS3 + JavaScript 响应式个人博客。</p>
+      <a href="#top">返回顶部</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
